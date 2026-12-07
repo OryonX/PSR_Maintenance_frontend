@@ -9,6 +9,12 @@ export const authApi = {
   logout: () => api.post('logout')
 }
 
+export const mfaApi = {
+  setup: () => api.post('mfa/setup'),
+  confirm: (code) => api.post('mfa/confirm', { code }),
+  verify: (challenge, code) => api.post('mfa/verify', { challenge, code })
+}
+
 export const meApi = {
   profile: () => api.get('me'),
   features: () => api.get('me/features'),
