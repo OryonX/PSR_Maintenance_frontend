@@ -133,6 +133,7 @@ function Page() {
             doc_id: previewQuote.id,
             phone: previewQuote.lead.phone,
             name: previewQuote.lead?.name || '',
+            doc_number: previewQuote.quote_number,
             token: getAuthToken()
           }) : null}
           whatsappAvailable={Boolean(previewQuote.lead?.phone)}

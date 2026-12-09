@@ -69,7 +69,7 @@ export const apiGetPdfBlobUrl = async (token, path) => {
 // `token`: the logged-in user's Sanctum token. Forwarded as Authorization so
 // n8n downloads the PDF AS THIS USER — the backend scopes quotes/invoices by
 // the token's organization, so a fixed token from another tenant gets a 404.
-export const apiSendWhatsAppDocument = async ({ doc_type, doc_id, phone, name, token }) => {
+export const apiSendWhatsAppDocument = async ({ doc_type, doc_id, phone, name, doc_number, token }) => {
   const url = import.meta.env.VITE_N8N_WHATSAPP_WEBHOOK;
   if (!url) {
     const err = new Error("WhatsApp sending is not configured");
@@ -84,7 +84,7 @@ export const apiSendWhatsAppDocument = async ({ doc_type, doc_id, phone, name, t
       Accept: "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
-    body: JSON.stringify({ doc_type, doc_id, phone, name }),
+    body: JSON.stringify({ doc_type, doc_id, phone, name, doc_number }),
   });
 
   if (!res.ok) {
