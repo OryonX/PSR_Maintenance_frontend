@@ -39,7 +39,7 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (email, password) => {
     const response = await authApi.login(email, password)
-    setAuthToken(response.access_token)
+    if (response.access_token) setAuthToken(response.access_token)
     if (response.user) {
       setStoredUser(response.user)
       setUser(response.user)
@@ -48,12 +48,15 @@ export function AuthProvider({ children }) {
     return response
   }, [])
 
-  // After MFA setup/verify the token is fully valid — fetch profile to finish auth.
-  const completeLogin = useCallback(async () => {
-    const profile = await meApi.profile()
-    setUser(profile)
-    setOrganization(profile.organization)
-    setStoredUser(profile)
+  // Finish auth after MFA confirm/verify. These endpoints return a NEW token +
+  // user (the pre-MFA token is revoked), so we use the response directly.
+  const completeLogin = useCallback((response) => {
+    if (response.access_token) setAuthToken(response.access_token)
+    if (response.user) {
+      setStoredUser(response.user)
+      setUser(response.user)
+      setOrganization(response.user.organization ?? response.organization ?? null)
+    }
   }, [])
 
   const logout = useCallback(async () => {

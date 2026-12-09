@@ -68,8 +68,8 @@ function Page() {
     setIsSubmitting(true)
 
     try {
-      await mfaApi.confirm(mfaCode)
-      await completeLogin()
+      const res = await mfaApi.confirm(mfaCode)
+      completeLogin(res)
       navigate('/admin')
     } catch (err) {
       setError(err.body?.errors?.code?.[0] || err.message || 'Invalid code')
@@ -83,8 +83,8 @@ function Page() {
     setIsSubmitting(true)
 
     try {
-      await mfaApi.verify(challenge, mfaCode)
-      await completeLogin()
+      const res = await mfaApi.verify(challenge, mfaCode)
+      completeLogin(res)
       navigate('/admin')
     } catch (err) {
       setError(err.body?.errors?.code?.[0] || err.message || 'Invalid code')
