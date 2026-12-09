@@ -19,11 +19,23 @@ export function clearAuthToken() {
 
 export function getStoredUser() {
   if (typeof window === 'undefined') return null
-  const raw = localStorage.getItem(USER_KEY)
-  return raw ? JSON.parse(raw) : null
+  try {
+    const raw = localStorage.getItem(USER_KEY)
+    if (!raw || raw === 'undefined' || raw === 'null') {
+      localStorage.removeItem(USER_KEY)
+      localStorage.removeItem(TOKEN_KEY)
+      return null
+    }
+    return JSON.parse(raw)
+  } catch {
+    localStorage.removeItem(USER_KEY)
+    localStorage.removeItem(TOKEN_KEY)
+    return null
+  }
 }
 
 export function setStoredUser(user) {
+  if (user === undefined || user === null) return
   localStorage.setItem(USER_KEY, JSON.stringify(user))
 }
 
