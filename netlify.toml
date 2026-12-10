@@ -41,7 +41,7 @@
 
 [[redirects]]
   from = "/n8n/whatsapp"
-  to = "https://n8n.diegoalejandrojs.com/webhook/2711885a-9a24-4301-a4dd-f5a5b100fbd1"
+  to = "https://n8n.diegoalejandrojs.com/webhook/psr_crm-send-document-whatsapp"
   status = 200
   force = true
 
