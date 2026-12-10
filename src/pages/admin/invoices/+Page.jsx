@@ -196,6 +196,7 @@ function Page() {
             phone: invoiceRecipientPhone(previewInvoice),
             name: invoiceRecipientName(previewInvoice) === '—' ? '' : invoiceRecipientName(previewInvoice),
             doc_number: previewInvoice.invoice_number,
+            language: 'en',
             token: getAuthToken()
           }) : null}
           whatsappAvailable={Boolean(invoiceRecipientPhone(previewInvoice))}

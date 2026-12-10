@@ -134,6 +134,7 @@ function Page() {
             phone: previewQuote.lead.phone,
             name: previewQuote.lead?.name || '',
             doc_number: previewQuote.quote_number,
+            language: 'en',
             token: getAuthToken()
           }) : null}
           whatsappAvailable={Boolean(previewQuote.lead?.phone)}

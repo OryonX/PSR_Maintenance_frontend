@@ -70,7 +70,7 @@ export const apiGetPdfBlobUrl = async (token, path) => {
 // redacts standard Authorization in webhook output). n8n forwards it to the
 // backend, which scopes quotes/invoices by the token's organization — a fixed
 // service token from another tenant would get a 404.
-export const apiSendWhatsAppDocument = async ({ doc_type, doc_id, phone, name, doc_number, token }) => {
+export const apiSendWhatsAppDocument = async ({ doc_type, doc_id, phone, name, doc_number, language, token }) => {
   const url = import.meta.env.VITE_N8N_WHATSAPP_WEBHOOK;
   if (!url) {
     const err = new Error("WhatsApp sending is not configured");
@@ -88,7 +88,7 @@ export const apiSendWhatsAppDocument = async ({ doc_type, doc_id, phone, name, d
       // the token. A custom header survives; n8n prepends 'Bearer ' itself.
       ...(token ? { "X-CRM-Token": token } : {}),
     },
-    body: JSON.stringify({ doc_type, doc_id, phone, name, doc_number }),
+    body: JSON.stringify({ doc_type, doc_id, phone, name, doc_number, language }),
   });
 
   if (!res.ok) {
