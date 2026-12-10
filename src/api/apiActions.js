@@ -66,9 +66,10 @@ export const apiGetPdfBlobUrl = async (token, path) => {
  * lo envía por la Cloud API de Meta. Sin VITE_N8N_WHATSAPP_WEBHOOK configurada
  * lanza error controlado que el visor muestra como "not configured".
  */
-// `token`: the logged-in user's Sanctum token. Forwarded as Authorization so
-// n8n downloads the PDF AS THIS USER — the backend scopes quotes/invoices by
-// the token's organization, so a fixed token from another tenant gets a 404.
+// `token`: the logged-in user's Sanctum token, sent as X-CRM-Token (n8n
+// redacts standard Authorization in webhook output). n8n forwards it to the
+// backend, which scopes quotes/invoices by the token's organization — a fixed
+// service token from another tenant would get a 404.
 export const apiSendWhatsAppDocument = async ({ doc_type, doc_id, phone, name, doc_number, token }) => {
   const url = import.meta.env.VITE_N8N_WHATSAPP_WEBHOOK;
   if (!url) {
@@ -82,7 +83,10 @@ export const apiSendWhatsAppDocument = async ({ doc_type, doc_id, phone, name, d
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      // n8n's Webhook node REDACTS the standard Authorization header in its
+      // output (security feature, canReveal:false) — the workflow never sees
+      // the token. A custom header survives; n8n prepends 'Bearer ' itself.
+      ...(token ? { "X-CRM-Token": token } : {}),
     },
     body: JSON.stringify({ doc_type, doc_id, phone, name, doc_number }),
   });
