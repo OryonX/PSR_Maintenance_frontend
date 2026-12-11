@@ -21,7 +21,7 @@ function resolveGalleryImage(slug, filename) {
 const BADGES = {
   insured: { labelKey: 'trustBadges.insured', tone: 'green' },
   liability5m: { labelKey: 'trustBadges.liability5m', tone: 'blue' },
-  sameDay: { labelKey: 'trustBadges.sameDayAvailable', tone: 'amber' },
+  liability10m: { labelKey: 'trustBadges.liability10m', tone: 'amber' },
   partP: { labelKey: 'trustBadges.partP', tone: 'blue' },
   trustmark: { labelKey: 'trustBadges.trustmark', tone: 'amber' }
 }
@@ -29,14 +29,14 @@ const BADGES = {
 // Trade-specific accreditation per service (section 3.3): only the trade that
 // genuinely holds a certification gets its badge — the rest use the generic set.
 const HERO_BADGE_KEYS = {
-  'general-repairs': ['insured', 'liability5m', 'sameDay'],
-  'full-renovations': ['trustmark', 'insured', 'liability5m'],
-  plumbing: ['insured', 'liability5m', 'sameDay'],
-  electrical: ['partP', 'insured', 'liability5m'],
-  'painting-decorating': ['insured', 'liability5m', 'sameDay'],
-  'tiling-flooring': ['insured', 'liability5m', 'sameDay'],
-  plastering: ['insured', 'liability5m', 'sameDay'],
-  'maintenance-plans': ['insured', 'liability5m', 'trustmark']
+  'general-repairs': ['insured', 'liability10m'],
+  'full-renovations': ['trustmark', 'insured', 'liability10m'],
+  plumbing: ['insured', 'liability10m'],
+  electrical: ['partP', 'insured', 'liability10m'],
+  'painting-decorating': ['insured', 'liability10m'],
+  'tiling-flooring': ['insured', 'liability10m'],
+  plastering: ['insured', 'liability10m'],
+  'maintenance-plans': ['insured', 'liability10m', 'trustmark']
 }
 
 // Gallery filenames per service — kept in sync with the naming convention in

@@ -6,7 +6,9 @@ import { clientsApi } from '../../../adminpanel/lib/endpoints.js'
 import { STATUS_TONE } from '../../../adminpanel/lib/constants.js'
 import { useTenantConfig } from '../../../adminpanel/hooks/useTenantConfig.js'
 import { usePagination } from '../../../adminpanel/hooks/usePagination.js'
+import { useMultiSelect } from '../../../adminpanel/hooks/useMultiSelect.js'
 import ReusableTable from '../../../adminpanel/components/Tables/ReusableTable.jsx'
+import BulkActionBar from '../../../adminpanel/components/BulkActionBar.jsx'
 import ClientForm from '../../../adminpanel/components/Forms/ClientForm.jsx'
 import Pagination from '../../../ui/Pagination.jsx'
 import Badge from '../../../ui/Badge.jsx'
@@ -48,6 +50,14 @@ function Page() {
   }
 
   const { page, setPage, totalPages, total, pageItems } = usePagination(clients, 15)
+  const selection = useMultiSelect(pageItems)
+
+  const bulkDelete = async () => {
+    const ids = [...selection.selected]
+    await Promise.all(ids.map((id) => clientsApi.remove(id)))
+    selection.clear()
+    setReloadKey((k) => k + 1)
+  }
 
   const columns = [
     { key: 'name', label: label('client'), render: (row) => <span className="font-medium">{row.name}</span> },
@@ -99,6 +109,7 @@ function Page() {
                 loading={loading}
                 emptyMessage={`No ${label('client', true).toLowerCase()} yet — create one or convert a ${label('lead').toLowerCase()}.`}
                 onRowClick={(row) => navigate(`/admin/clients/${row.id}`)}
+                selection={selection}
               />
               <div className="px-4">
                 <Pagination page={page} totalPages={totalPages} total={total} onPageChange={setPage} />
@@ -115,6 +126,8 @@ function Page() {
       <Modal open={Boolean(editTarget)} onClose={() => setEditTarget(null)} title={`Edit ${label('client').toLowerCase()}`}>
         {editTarget && <ClientForm client={editTarget} onSubmit={handleEdited} onCancel={() => setEditTarget(null)} />}
       </Modal>
+
+      <BulkActionBar count={selection.count} noun={label('client').toLowerCase()} onDelete={bulkDelete} onClear={selection.clear} />
     </>
   )
 }

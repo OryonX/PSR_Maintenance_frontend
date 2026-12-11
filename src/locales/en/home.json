@@ -13,7 +13,7 @@
     "trust": {
       "insured": "Fully Insured",
       "certified": "Part P Certified",
-      "emergency": "Same-Day Emergency"
+      "emergency": "£10m Liability"
     },
     "scrollToServices": "Scroll to services",
     "stats": {
@@ -46,7 +46,7 @@
     "trustPoints": {
       "insured": {
         "title": "Fully Insured",
-        "description": "£5m public liability cover"
+        "description": "£10m public liability cover"
       },
       "certified": {
         "title": "Certified Tradespeople",

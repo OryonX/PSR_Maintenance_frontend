@@ -10,9 +10,11 @@ import {
 } from '../../../adminpanel/lib/followUp.js'
 import { useTenantConfig } from '../../../adminpanel/hooks/useTenantConfig.js'
 import { usePagination } from '../../../adminpanel/hooks/usePagination.js'
+import { useMultiSelect } from '../../../adminpanel/hooks/useMultiSelect.js'
 import { useQuoteActions, quoteSendLabel } from '../../../adminpanel/components/QuoteActions.jsx'
 import StatTile, { FilterTabs } from '../../../adminpanel/components/StatTile.jsx'
 import ReusableTable from '../../../adminpanel/components/Tables/ReusableTable.jsx'
+import BulkActionBar from '../../../adminpanel/components/BulkActionBar.jsx'
 import Pagination from '../../../ui/Pagination.jsx'
 import Badge from '../../../ui/Badge.jsx'
 import Card from '../../../ui/Card.jsx'
@@ -82,6 +84,14 @@ function Page() {
   })
 
   const { page, setPage, totalPages, total, pageItems } = usePagination(rows, 15)
+  const selection = useMultiSelect(pageItems)
+
+  const bulkDelete = async () => {
+    const ids = [...selection.selected]
+    await Promise.all(ids.map((id) => quotesApi.remove(id)))
+    selection.clear()
+    load()
+  }
 
   const btn = 'inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium transition-colors disabled:opacity-40'
   const stop = (fn) => (e) => { e.stopPropagation(); fn() }
@@ -222,6 +232,7 @@ function Page() {
                 loading={loading}
                 emptyMessage={EMPTY[view]}
                 onRowClick={(q) => navigate(`/admin/quotes/${q.id}`)}
+                selection={selection}
               />
               <div className="px-4">
                 <Pagination page={page} totalPages={totalPages} total={total} onPageChange={setPage} />
@@ -236,6 +247,8 @@ function Page() {
       </div>
 
       {actions.modals}
+
+      <BulkActionBar count={selection.count} noun={label('quote').toLowerCase()} onDelete={bulkDelete} onClear={selection.clear} />
     </>
   )
 }

@@ -6,7 +6,9 @@ import { leadsApi } from '../../../adminpanel/lib/endpoints.js'
 import { LEAD_STATUSES, STATUS_TONE } from '../../../adminpanel/lib/constants.js'
 import { useTenantConfig } from '../../../adminpanel/hooks/useTenantConfig.js'
 import { usePagination } from '../../../adminpanel/hooks/usePagination.js'
+import { useMultiSelect } from '../../../adminpanel/hooks/useMultiSelect.js'
 import ReusableTable from '../../../adminpanel/components/Tables/ReusableTable.jsx'
+import BulkActionBar from '../../../adminpanel/components/BulkActionBar.jsx'
 import Pagination from '../../../ui/Pagination.jsx'
 import Badge from '../../../ui/Badge.jsx'
 import Card from '../../../ui/Card.jsx'
@@ -52,6 +54,14 @@ function Page() {
   }
 
   const { page, setPage, totalPages, total, pageItems } = usePagination(leads, 15)
+  const selection = useMultiSelect(pageItems)
+
+  const bulkDelete = async () => {
+    const ids = [...selection.selected]
+    await Promise.all(ids.map((id) => leadsApi.remove(id)))
+    selection.clear()
+    setReloadKey((k) => k + 1)
+  }
 
   const columns = [
     { key: 'name', label: label('lead'), render: (row) => <span className="font-medium">{row.name}</span> },
@@ -103,6 +113,7 @@ function Page() {
                 loading={loading}
                 emptyMessage={`No ${label('lead', true).toLowerCase()} yet.`}
                 onRowClick={(row) => navigate(`/admin/leads/${row.id}`)}
+                selection={selection}
               />
               <div className="px-4">
                 <Pagination page={page} totalPages={totalPages} total={total} onPageChange={setPage} />
@@ -119,6 +130,8 @@ function Page() {
       <Modal open={Boolean(editTarget)} onClose={() => setEditTarget(null)} title={`Edit ${label('lead').toLowerCase()}`}>
         {editTarget && <LeadEditForm lead={editTarget} onSubmit={handleEdited} onCancel={() => setEditTarget(null)} />}
       </Modal>
+
+      <BulkActionBar count={selection.count} noun={label('lead').toLowerCase()} onDelete={bulkDelete} onClear={selection.clear} />
     </>
   )
 }

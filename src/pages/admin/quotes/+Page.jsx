@@ -9,8 +9,10 @@ import { STATUS_TONE } from '../../../adminpanel/lib/constants.js'
 import { quoteErrorMessage } from '../../../adminpanel/lib/billing.js'
 import { useTenantConfig } from '../../../adminpanel/hooks/useTenantConfig.js'
 import { usePagination } from '../../../adminpanel/hooks/usePagination.js'
+import { useMultiSelect } from '../../../adminpanel/hooks/useMultiSelect.js'
 import QuoteForm from '../../../adminpanel/components/Forms/QuoteForm.jsx'
 import ReusableTable from '../../../adminpanel/components/Tables/ReusableTable.jsx'
+import BulkActionBar from '../../../adminpanel/components/BulkActionBar.jsx'
 import { useQuoteActions, QuoteRowActions, quoteSentLabel, quoteSendLabel } from '../../../adminpanel/components/QuoteActions.jsx'
 import PdfPreviewModal from '../../../adminpanel/components/PdfPreviewModal.jsx'
 import Pagination from '../../../ui/Pagination.jsx'
@@ -50,6 +52,14 @@ function Page() {
   useEffect(() => { leadsApi.list().then(setLeads).catch(() => setLeads([])) }, [])
 
   const { page, setPage, totalPages, total, pageItems } = usePagination(quotes, 15)
+  const selection = useMultiSelect(pageItems)
+
+  const bulkDelete = async () => {
+    const ids = [...selection.selected]
+    await Promise.all(ids.map((id) => quotesApi.remove(id)))
+    selection.clear()
+    load()
+  }
 
   const columns = [
     { key: 'quote_number', label: label('quote'), render: (row) => <span className="font-medium">{row.quote_number}</span> },
@@ -101,6 +111,7 @@ function Page() {
                 loading={loading}
                 emptyMessage={`No ${label('quote', true).toLowerCase()} yet.`}
                 onRowClick={(row) => navigate(`/admin/quotes/${row.id}`)}
+                selection={selection}
               />
               <div className="px-4">
                 <Pagination page={page} totalPages={totalPages} total={total} onPageChange={setPage} />
@@ -115,6 +126,8 @@ function Page() {
       </Modal>
 
       {actions.modals}
+
+      <BulkActionBar count={selection.count} noun={label('quote').toLowerCase()} onDelete={bulkDelete} onClear={selection.clear} />
 
       {previewQuote && (
         <PdfPreviewModal

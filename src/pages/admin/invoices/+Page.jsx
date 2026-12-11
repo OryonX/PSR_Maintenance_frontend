@@ -17,7 +17,9 @@ import {
 import { invoicedJobIdSet } from '../../../adminpanel/lib/lineItems.js'
 import { useTenantConfig } from '../../../adminpanel/hooks/useTenantConfig.js'
 import { usePagination } from '../../../adminpanel/hooks/usePagination.js'
+import { useMultiSelect } from '../../../adminpanel/hooks/useMultiSelect.js'
 import ReusableTable from '../../../adminpanel/components/Tables/ReusableTable.jsx'
+import BulkActionBar from '../../../adminpanel/components/BulkActionBar.jsx'
 import ClientInvoiceForm from '../../../adminpanel/components/Forms/ClientInvoiceForm.jsx'
 import { useClientInvoiceActions, ClientInvoiceRowActions } from '../../../adminpanel/components/ClientInvoiceActions.jsx'
 import PdfPreviewModal from '../../../adminpanel/components/PdfPreviewModal.jsx'
@@ -89,6 +91,14 @@ function Page() {
 
   const filtered = invoices && statusFilter !== 'all' ? invoices.filter((i) => i.status === statusFilter) : invoices
   const { page, setPage, totalPages, total, pageItems } = usePagination(filtered, 15)
+  const selection = useMultiSelect(pageItems)
+
+  const bulkDelete = async () => {
+    const ids = [...selection.selected]
+    await Promise.all(ids.map((id) => clientInvoicesApi.remove(id)))
+    selection.clear()
+    loadInvoices()
+  }
 
   const columns = [
     { key: 'invoice_number', label: label('invoice'), render: (row) => <span className="font-medium">{row.invoice_number}</span> },
@@ -150,6 +160,7 @@ function Page() {
                   ? `No ${statusFilter} ${label('invoice', true).toLowerCase()}.`
                   : `No ${label('invoice', true).toLowerCase()} yet.`}
                 onRowClick={(row) => navigate(`/admin/invoices/${row.id}`)}
+                selection={selection}
               />
               <div className="px-4">
                 <Pagination page={page} totalPages={totalPages} total={total} onPageChange={setPage} />
@@ -176,6 +187,8 @@ function Page() {
       </Modal>
 
       {actions.modals}
+
+      <BulkActionBar count={selection.count} noun={label('invoice').toLowerCase()} onDelete={bulkDelete} onClear={selection.clear} />
 
       {previewInvoice && (
         <PdfPreviewModal

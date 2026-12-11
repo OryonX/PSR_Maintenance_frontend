@@ -6,7 +6,7 @@
     },
     "insured": {
       "question": "Are you insured?",
-      "answer": "Yes, PSR Maintenance Services is fully insured with £5 million public liability insurance. We're also Part P certified for electrical work. All our work comes with guarantees, and we provide certificates for electrical installations as required by law."
+      "answer": "Yes, PSR Maintenance Services is fully insured with £10 million public liability insurance. We're also Part P certified for electrical work. All our work comes with guarantees, and we provide certificates for electrical installations as required by law."
     },
     "start-work": {
       "question": "How quickly can you start work?",
@@ -27,6 +27,10 @@
     "payment": {
       "question": "What payment methods do you accept?",
       "answer": "We accept bank transfer, credit/debit cards, and cash. For larger projects, we typically require a deposit upfront (usually 25%), with the balance payable on completion. We provide detailed invoices for all work, and payment terms are clearly outlined in our quotes."
+    },
+    "batch-jobs": {
+      "question": "Can you handle multiple small repairs in one visit?",
+      "answer": "Yes — give us a full list beforehand and we'll batch everything into a single call-out, saving you time and money."
     }
   }
 }

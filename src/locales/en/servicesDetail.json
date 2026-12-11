@@ -31,9 +31,8 @@
     ],
     "galleryCaptions": ["Door Repair — Didsbury", "Shelving Install — Chorlton", "General Repairs — Salford"],
     "whyChooseUs": [
-      "Same-day or next-day availability for most small jobs",
-      "No call-out fees — you only pay for the work done",
       "Fully insured tradespeople on every visit",
+      "£10m public liability cover on every job",
       "Tidy workers — we clean up after every job"
     ],
     "testimonial": {
@@ -46,7 +45,7 @@
     "faq": [
       { "question": "Is there a minimum charge for small jobs?", "answer": "No minimum charge — we quote based on the actual work involved, whether that's a five-minute fix or a full afternoon. You'll always know the price before we start." },
       { "question": "Can you handle multiple small repairs in one visit?", "answer": "Yes, that's actually the most efficient way to use a visit. Give us your full list beforehand and we'll batch everything into a single call-out, saving you time and money." },
-      { "question": "How quickly can you come out?", "answer": "Most general repairs are booked within 24–48 hours, and we offer same-day visits when our schedule allows — just ask when you get in touch." },
+      { "question": "How quickly can you come out?", "answer": "Most general repairs are booked within 24–48 hours — just ask when you get in touch." },
       { "question": "Do you bring all the materials?", "answer": "For most jobs, yes — screws, fixings, sealant, and common parts are covered. For anything needing a specific item, we'll confirm with you before the visit." }
     ]
   },
@@ -218,7 +217,7 @@
     ],
     "galleryCaptions": ["Property Inspection — Tameside", "Maintenance Checklist — Stockport", "Seasonal Check — Manchester"],
     "whyChooseUs": [
-      "Fixed monthly cost — no surprise call-out fees for plan members",
+      "Fixed monthly cost — no surprise fees for plan members",
       "Priority scheduling ahead of non-plan customers",
       "Ideal for landlords managing compliance across multiple properties",
       "Written reports after every visit for your records"
