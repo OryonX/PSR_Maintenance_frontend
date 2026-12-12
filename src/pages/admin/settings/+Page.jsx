@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
-import { Trash2, Plus } from 'lucide-react'
+import { Trash2, Plus, Loader2 } from 'lucide-react'
 import HelmetSEO from '../../../seo/HelmetSEO.jsx'
-import { usersApi } from '../../../adminpanel/lib/endpoints.js'
+import { usersApi, featuresApi } from '../../../adminpanel/lib/endpoints.js'
 import { useAuth } from '../../../adminpanel/hooks/useAuth.js'
 import { useTenantConfig } from '../../../adminpanel/hooks/useTenantConfig.js'
 import Card from '../../../ui/Card.jsx'
@@ -12,7 +12,7 @@ import Modal from '../../../ui/Modal.jsx'
 import Spinner from '../../../ui/Spinner.jsx'
 import BillingProfileForm from '../../../adminpanel/components/Forms/BillingProfileForm.jsx'
 
-const TABS = ['Organization', 'Billing', 'Service Types', 'Users']
+const TABS = ['Organization', 'Notifications', 'Billing', 'Service Types', 'Users']
 
 function OrganizationTab() {
   const { organization } = useAuth()
@@ -27,6 +27,73 @@ function OrganizationTab() {
         <div><dt className="text-gray-400 text-xs uppercase tracking-wide mb-0.5">Vertical</dt><dd className="text-navy-900 capitalize">{vertical?.replace('_', ' ') || '—'}</dd></div>
       </dl>
       <p className="text-xs text-gray-400 mt-4">Organization settings are managed by OryonX — get in touch to change your plan or vertical.</p>
+    </Card>
+  )
+}
+
+function NotificationsTab() {
+  const [toggles, setToggles] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    featuresApi.get()
+      .then((data) => setToggles(data.toggles))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false))
+  }, [])
+
+  const handleToggle = async (key) => {
+    const prev = { ...toggles }
+    const next = { ...toggles, [key]: !toggles[key] }
+    setToggles(next)
+    setError(null)
+    setSaving(true)
+    try {
+      const res = await featuresApi.update({ [key]: next[key] })
+      setToggles(res.toggles)
+    } catch (err) {
+      setToggles(prev)
+      setError(err.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  if (loading) return <Spinner />
+
+  return (
+    <Card title="Notifications">
+      {error && (
+        <div className="bg-red-50 border border-red-200 text-red-600 text-sm rounded-lg px-4 py-3 mb-4">
+          {error}
+        </div>
+      )}
+      <div className="space-y-4">
+        <label className="flex items-start gap-3 cursor-pointer">
+          <div className="relative mt-0.5">
+            <input
+              type="checkbox"
+              checked={toggles?.appointment_reminders ?? true}
+              onChange={() => handleToggle('appointment_reminders')}
+              disabled={saving}
+              className="sr-only peer"
+            />
+            <div className="w-9 h-5 bg-gray-200 peer-checked:bg-navy-900 rounded-full transition-colors" />
+            <div className="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow-sm transition-transform peer-checked:translate-x-4" />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-navy-900">
+              Email technicians 24h before their appointments
+              {saving && <Loader2 className="inline w-3.5 h-3.5 ml-1.5 animate-spin text-gray-400" />}
+            </p>
+            <p className="text-xs text-gray-500 mt-0.5">
+              Automatic reminder with date, time and site details. Rescheduling a job resets the reminder so the technician always gets an up-to-date email.
+            </p>
+          </div>
+        </label>
+      </div>
     </Card>
   )
 }
@@ -164,6 +231,7 @@ function Page() {
         </div>
 
         {tab === 'Organization' && <OrganizationTab />}
+        {tab === 'Notifications' && <NotificationsTab />}
         {tab === 'Billing' && <BillingProfileForm />}
         {tab === 'Service Types' && <ServiceTypesTab />}
         {tab === 'Users' && <UsersTab />}

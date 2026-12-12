@@ -93,6 +93,9 @@ function Page() {
               <div><dt className="text-gray-400 text-xs uppercase tracking-wide mb-0.5">{label('team')}</dt><dd className="text-navy-900">{job.assigned_team_member?.name || 'Unassigned'}</dd></div>
               <div><dt className="text-gray-400 text-xs uppercase tracking-wide mb-0.5">{label('quote')}</dt><dd className="text-navy-900">{job.quote?.quote_number || '—'}</dd></div>
               <div><dt className="text-gray-400 text-xs uppercase tracking-wide mb-0.5">Confirmed</dt><dd className="text-navy-900">{job.customer_confirmed_at ? formatDateTime(job.customer_confirmed_at) : 'Not yet'}</dd></div>
+              {job.reminder_24h_sent_at && (
+                <div><dt className="text-gray-400 text-xs uppercase tracking-wide mb-0.5">Reminder</dt><dd><Badge tone="green">Reminder sent · {formatDateTime(job.reminder_24h_sent_at)}</Badge></dd></div>
+              )}
             </dl>
 
             {job.cancellation_reason && (

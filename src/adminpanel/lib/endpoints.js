@@ -109,6 +109,13 @@ export const clientInvoicesApi = {
 // The authenticated org's own fiscal data (issuer on every invoice).
 // PUT is a partial merge: null clears a key, unknown keys are a 422, and
 // from_email is rejected unless the caller is OryonX (from_email_locked).
+// Per-org feature toggles (appointment_reminders, etc.). GET returns the
+// full plan features + toggles; PUT updates only the toggles.
+export const featuresApi = {
+  get: () => api.get('me/features'),
+  update: (body) => api.put('me/features', body)
+}
+
 export const billingProfileApi = {
   get: () => api.get('me/billing-profile'),
   update: (body) => api.put('me/billing-profile', body)
