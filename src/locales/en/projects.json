@@ -15,8 +15,33 @@
         "Back-lit textured stone feature column next to the toilet",
         "Ceiling rain shower head with perimeter LED strip lighting",
         "Window wall with lit stone niche, copper bath filler and freestanding bath",
-        "Marble-effect porcelain floor running to the freestanding bath",
-        "Vanity area with illuminated mirror cabinet and stone niche"
+        "Marble-effect porcelain floor running to the freestanding bath"
+      ]
+    },
+    "staircase-renovation": {
+      "title": "Staircase Renovation",
+      "category": "Staircase Refit",
+      "description": "Full staircase refurbishment with stained oak risers, new carpet treads and decorative tile detailing.",
+      "photos": [
+        "Decorative Mediterranean-pattern tile risers on staircase",
+        "Stained oak risers with neutral carpet treads — close-up looking up",
+        "Hallway entrance with black mat and renovated staircase",
+        "Full staircase view looking down with carpet, handrail and front door",
+        "Staircase with stained oak risers and carpet treads — wider angle"
+      ]
+    },
+    "kitchen-renovation": {
+      "title": "Kitchen Renovation",
+      "category": "Kitchen Refit",
+      "description": "Kitchen refurbishment including new worktops, tiling and splashback installation with oak cabinetry.",
+      "photos": [
+        "Oak wall cabinets with cream tile splashback being installed",
+        "Worktop area with power tools during splashback tiling",
+        "Corner sink with brass tap and tile splashback being fitted",
+        "Sink area with brass tap and bare plaster wall ready for tiling",
+        "Full wall backsplash tiling in progress with exposed sockets",
+        "Original kitchen before renovation with washing machine and old worktop",
+        "Bare plaster walls with new white worktop being fitted"
       ]
     },
     "bathroom-before": {
