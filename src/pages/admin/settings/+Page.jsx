@@ -31,25 +31,43 @@ function OrganizationTab() {
   )
 }
 
+const NOTIFICATION_TOGGLES = [
+  {
+    key: 'appointment_reminders',
+    label: '24h appointment reminders',
+    desc: 'Email reminders to technicians 24 hours before scheduled jobs.',
+  },
+  {
+    key: 'appointment_confirmations',
+    label: 'Appointment confirmations',
+    desc: 'Confirmation email to customers when a job is rescheduled.',
+  },
+  {
+    key: 'lead_followups',
+    label: 'Lead follow-ups (72h)',
+    desc: 'Automatic email to unresponsive new leads after 72 hours of no contact.',
+  },
+]
+
 function NotificationsTab() {
   const [toggles, setToggles] = useState(null)
   const [loading, setLoading] = useState(true)
-  const [saving, setSaving] = useState(false)
+  const [saving, setSaving] = useState(null)
   const [error, setError] = useState(null)
 
   useEffect(() => {
     featuresApi.get()
-      .then((data) => setToggles(data.toggles))
+      .then((data) => setToggles(data.toggles ?? {}))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false))
   }, [])
 
   const handleToggle = async (key) => {
     const prev = { ...toggles }
-    const next = { ...toggles, [key]: !toggles[key] }
+    const next = { ...toggles, [key]: !(toggles[key] ?? true) }
     setToggles(next)
     setError(null)
-    setSaving(true)
+    setSaving(key)
     try {
       const res = await featuresApi.update({ [key]: next[key] })
       setToggles(res.toggles)
@@ -57,42 +75,51 @@ function NotificationsTab() {
       setToggles(prev)
       setError(err.message)
     } finally {
-      setSaving(false)
+      setSaving(null)
     }
   }
 
   if (loading) return <Spinner />
 
   return (
-    <Card title="Notifications">
+    <Card title="Email automations">
       {error && (
         <div className="bg-red-50 border border-red-200 text-red-600 text-sm rounded-lg px-4 py-3 mb-4">
           {error}
         </div>
       )}
-      <div className="space-y-4">
-        <label className="flex items-start gap-3 cursor-pointer">
-          <div className="relative mt-0.5">
-            <input
-              type="checkbox"
-              checked={toggles?.appointment_reminders ?? true}
-              onChange={() => handleToggle('appointment_reminders')}
-              disabled={saving}
-              className="sr-only peer"
-            />
-            <div className="w-9 h-5 bg-gray-200 peer-checked:bg-navy-900 rounded-full transition-colors" />
-            <div className="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow-sm transition-transform peer-checked:translate-x-4" />
-          </div>
-          <div>
-            <p className="text-sm font-medium text-navy-900">
-              Email technicians 24h before their appointments
-              {saving && <Loader2 className="inline w-3.5 h-3.5 ml-1.5 animate-spin text-gray-400" />}
-            </p>
-            <p className="text-xs text-gray-500 mt-0.5">
-              Automatic reminder with date, time and site details. Rescheduling a job resets the reminder so the technician always gets an up-to-date email.
-            </p>
-          </div>
-        </label>
+      <p className="text-xs text-gray-400 mb-2">Changes take effect immediately.</p>
+      <div className="space-y-1">
+        {NOTIFICATION_TOGGLES.map(({ key, label, desc }) => {
+          const checked = toggles?.[key] ?? true
+          const isSaving = saving === key
+
+          return (
+            <label
+              key={key}
+              className="flex items-center justify-between gap-4 px-3 py-3.5 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer"
+            >
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-navy-900">
+                  {label}
+                  {isSaving && <Loader2 className="inline w-3.5 h-3.5 ml-1.5 animate-spin text-gray-400" />}
+                </p>
+                <p className="text-xs text-gray-500 mt-0.5">{desc}</p>
+              </div>
+              <div className="relative flex-shrink-0">
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={() => handleToggle(key)}
+                  disabled={isSaving}
+                  className="sr-only peer"
+                />
+                <div className={`w-10 h-[22px] rounded-full transition-colors ${checked ? 'bg-navy-900' : 'bg-gray-300'} ${isSaving ? 'opacity-50' : ''}`} />
+                <div className={`absolute top-0.5 left-0.5 w-[18px] h-[18px] bg-white rounded-full shadow-sm transition-transform ${checked ? 'translate-x-[18px]' : ''}`} />
+              </div>
+            </label>
+          )
+        })}
       </div>
     </Card>
   )

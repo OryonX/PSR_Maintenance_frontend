@@ -1,7 +1,7 @@
 import React from 'react'
 import {
   LayoutDashboard, Users, UserSquare2, FileText, CalendarClock,
-  HardHat, Receipt, Settings, BarChart3, ChevronsLeft, X, PhoneCall, Wallet
+  HardHat, Receipt, Settings, BarChart3, ChevronsLeft, X, PhoneCall, Wallet, ToggleLeft
 } from 'lucide-react'
 import { useTenantConfig } from '../../hooks/useTenantConfig.js'
 import logo from '../../../../public/img/rsr.png'
@@ -16,6 +16,7 @@ export const NAV_ITEMS = [
   { href: '/admin/team', icon: HardHat, entity: 'team', module: 'team_members' },
   { href: '/admin/invoices', icon: Receipt, entity: 'invoice', module: 'client_invoices' },
   { href: '/admin/receivables', icon: Wallet, staticLabel: 'Receivables', module: 'client_invoices' },
+  { href: '/admin/automation', icon: ToggleLeft, staticLabel: 'Automation', module: null },
   { href: '/admin/settings', icon: Settings, staticLabel: 'Settings', module: null },
   { href: '/admin/reports', icon: BarChart3, staticLabel: 'Reports', module: null }
 ]
