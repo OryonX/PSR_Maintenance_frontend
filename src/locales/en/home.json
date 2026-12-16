@@ -146,7 +146,12 @@
       "descriptionRequired": "Please describe your project",
       "postcodeRequired": "Postcode is required",
       "postcodeInvalid": "Please enter a valid UK postcode",
-      "urgencyRequired": "Please select how urgent it is"
+      "urgencyRequired": "Please select how urgent it is",
+      "privacyRequired": "You must accept the privacy policy to continue"
+    },
+    "privacy": {
+      "label": "I consent to PSR Maintenance Services storing my details to respond to this enquiry, in accordance with the",
+      "linkText": "Privacy Policy"
     },
     "submit": "SEND QUOTE REQUEST",
     "submitting": "Sending...",

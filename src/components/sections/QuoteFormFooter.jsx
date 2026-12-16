@@ -25,7 +25,8 @@ const INITIAL_FORM = (defaultServiceType) => ({
   postcode: '',
   urgency: '',
   preferred_contact: '',
-  description: ''
+  description: '',
+  privacy_accepted: false
 })
 
 // UTM params survive SPA navigation via sessionStorage
@@ -92,6 +93,10 @@ function QuoteFormFooter({ defaultServiceType = '', titlePrefix, titleHighlight,
       newErrors.description = t('quoteForm.errors.descriptionRequired')
     }
 
+    if (!formState.privacy_accepted) {
+      newErrors.privacy_accepted = t('quoteForm.errors.privacyRequired')
+    }
+
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
@@ -123,7 +128,9 @@ function QuoteFormFooter({ defaultServiceType = '', titlePrefix, titleHighlight,
         preferred_contact: formState.preferred_contact || '',
         utm_source: utm.utm_source || '',
         utm_campaign: utm.utm_campaign || '',
-        language: (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en'
+        language: (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en',
+        privacy_accepted: true,
+        privacy_accepted_at: new Date().toISOString()
       }
 
       const response = await fetch(N8N_WEBHOOK_URL, {
@@ -400,10 +407,32 @@ function QuoteFormFooter({ defaultServiceType = '', titlePrefix, titleHighlight,
                   {errors.description && <p className="text-red-500 text-xs mt-1">{errors.description}</p>}
                 </div>
 
+                {/* Privacy Consent */}
+                <div className="mb-6">
+                  <label className="flex items-start gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      checked={formState.privacy_accepted}
+                      onChange={(e) => {
+                        setFormState(prev => ({ ...prev, privacy_accepted: e.target.checked }))
+                        if (errors.privacy_accepted) setErrors(prev => ({ ...prev, privacy_accepted: null }))
+                      }}
+                      className="mt-0.5 w-4 h-4 rounded border-gray-300 text-brand-blue focus:ring-brand-blue/20 flex-shrink-0"
+                    />
+                    <span className="text-sm text-gray-600 leading-snug">
+                      {t('quoteForm.privacy.label')}{' '}
+                      <a href="/legal/privacy" target="_blank" rel="noopener noreferrer" className="text-brand-blue hover:underline">
+                        {t('quoteForm.privacy.linkText')}
+                      </a>.
+                    </span>
+                  </label>
+                  {errors.privacy_accepted && <p className="text-red-500 text-xs mt-1 ml-7">{errors.privacy_accepted}</p>}
+                </div>
+
                 {/* Submit Button */}
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !formState.privacy_accepted}
                   className="w-full btn-brand py-4 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
